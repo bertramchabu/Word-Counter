@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Word Counter</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="container">
+    <h1>Word Counter</h1>
+    <div class="editor-area">
+      <textarea id="textInput" placeholder="Start typing or paste your text here..." oninput="analyze()"></textarea>
+      <div class="toolbar">
+        <button onclick="clearText()">Clear</button>
+        <button onclick="copyText()">Copy</button>
+        <label class="file-label">Open File <input type="file" accept=".txt" onchange="openFile(event)"/></label>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="count" id="words">0</div><div class="label">Words</div></div>
+      <div class="stat-card"><div class="count" id="chars">0</div><div class="label">Characters</div></div>
+      <div class="stat-card"><div class="count" id="charsNoSpace">0</div><div class="label">Chars (no spaces)</div></div>
+      <div class="stat-card"><div class="count" id="sentences">0</div><div class="label">Sentences</div></div>
+      <div class="stat-card"><div class="count" id="paragraphs">0</div><div class="label">Paragraphs</div></div>
+      <div class="stat-card"><div class="count" id="readTime">0 min</div><div class="label">Read Time</div></div>
+    </div>
+    <div class="extras">
+      <div class="section">
+        <h3>Top Words</h3>
+        <div id="topWords" class="top-words"></div>
+      </div>
+      <div class="section">
+        <h3>Search and Replace</h3>
+        <div class="search-replace">
+          <input type="text" id="searchInput" placeholder="Search..."/>
+          <input type="text" id="replaceInput" placeholder="Replace with..."/>
+          <button onclick="searchReplace()">Replace All</button>
+        </div>
+        <p id="replaceResult" class="replace-result"></p>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
